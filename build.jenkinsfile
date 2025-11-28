@@ -1,0 +1,20 @@
+node('maven') {
+    
+	def gitBranch="main"
+
+    stage('Clone') {
+            sh "git config --global http.sslVerify false"
+            withCredentials([usernamePassword(credentialsId: 'gitlab-token', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+            sh "git clone -b ${gitBranch} https://\${USERNAME}:\${PASSWORD}@git.atrbpn.go.id/sso/login-api-with-otp source "
+        }
+    }
+    stage('Build and Deploy') {
+        dir("source") {
+            withCredentials([usernamePassword(credentialsId: 'bpn-nexus', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+                sh "mvn clean deploy -Dmaven.test.skip=true -s settings.xml -Dmaven.wagon.http.ssl.insecure=true -Dmaven.wagon.http.ssl.allowall=true -Dmaven.wagon.http.ssl.ignore.validity.dates=true -Dnexus_username=${USERNAME}  -Dnexus_password=${PASSWORD}  "
+            }
+
+            
+        }
+    }
+}

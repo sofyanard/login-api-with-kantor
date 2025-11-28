@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<settings>
+
+    <profiles>
+        <profile>
+            <id>bpn-repo</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <repositories>
+                <repository>
+                    <id>central</id>
+                    <url>https://nexus.apps.ocp-dc.atrbpn.go.id/repository/maven-public/</url>
+                </repository>        
+                <repository>
+                    <id>redhatga</id>
+                    <name>Enterprise Releases</name>
+                    <url>https://nexus.apps.ocp-dc.atrbpn.go.id/repository/maven-public/</url>
+                </repository>
+                <repository>
+                    <id>redhatearly</id>
+                    <name>Enterprise Releases</name>
+                    <url>https://nexus.apps.ocp-dc.atrbpn.go.id/repository/maven-public/</url>
+                </repository>        
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>central</id>
+                    <url>https://nexus.apps.ocp-dc.atrbpn.go.id/repository/maven-public/</url>
+                </pluginRepository>
+                <pluginRepository>
+                    <id>redhatga</id>
+                    <name>Enterprise Releases</name>
+                    <url>https://nexus.apps.ocp-dc.atrbpn.go.id/repository/maven-public/</url>
+                </pluginRepository>
+                <pluginRepository>
+                    <id>redhatearly</id>
+                    <name>Enterprise Releases</name>
+                    <url>https://nexus.apps.ocp-dc.atrbpn.go.id/repository/maven-public/</url>
+                </pluginRepository>
+            </pluginRepositories>
+        </profile>
+    </profiles>
+
+    <servers>
+        <server>
+            <id>bpn-repo</id>
+            <username>${nexus_username}</username>
+            <password>${nexus_password}</password>
+        </server>
+    </servers>
+
+</settings>
